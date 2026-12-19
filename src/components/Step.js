@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-let cardRegex = /^\d{12}$/;
+let cardRegex = /^\d{0,12}$/;   
 let dateRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
 
 const Step = ({first,second,third,handleState}) => {
@@ -14,24 +14,26 @@ const Step = ({first,second,third,handleState}) => {
     const [expDate,setExpDate] = useState("");
 
     const checkCard = (e) => {
-        let value = e.target.value;
-        setCard(value);
-        if(cardRegex.test(value)){
-            setIsCardValid(true);
-        }else{
-            setIsCardValid(false);
-        }
+    let value = e.target.value;
+
+    if (!cardRegex.test(value)) {
+        return;
     }
 
+    setCard(value);
+    setIsCardValid(value.length === 12);
+};
+
     const checkDate = (e) => {
-        let value = e.target.value;
-        setExpDate(value);
-        if(dateRegex.test(value)){
-            setIsDateValid(true);
-        }else{
-            setIsDateValid(false);
-        }
+    let value = e.target.value;
+
+    if (!/^[0-9/]*$/.test(value) || value.length > 5) {
+        return;
     }
+
+    setExpDate(value);
+    setIsDateValid(dateRegex.test(value));
+};
 
     const handleSubmit = () => {
         console.log({
