@@ -88,7 +88,7 @@ const Step = ({first,second,third,handleState}) => {
             <div>
                 {!first && <button onClick={()=>handleState(`${second ? "first" : "second"}`,"prev")}>Previous</button>}
                 {!third && <button onClick={()=>handleState(`${first ? "first" : "second"}`,"next")}>Next</button>}
-                {(!first && !second) && <button onClick={()=>handleSubmit()}>Submit</button>}
+                {third && <button onClick={()=>handleSubmit()}>Submit</button>}
             </div>
         </div>
     )
