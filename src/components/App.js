@@ -12,15 +12,19 @@ const App = () => {
     if(state === "first" && nav === "next"){
       setFirst(false);
       setSecond(true);
+      setThird(false);
     }else if(state === "second" && nav === "next"){
+      setFirst(false);
       setSecond(false);
       setThird(true);
-    }else if(state === "first" && nav === "prev"){
-      setSecond(false);
-      setFirst(true);
     }else if(state === "second" && nav === "prev"){
+      setFirst(true);
+      setSecond(false);
       setThird(false);
+    }else if(state === "third" && nav === "prev"){
+      setFirst(false);
       setSecond(true);
+      setThird(false);
     }
   }
   return (
