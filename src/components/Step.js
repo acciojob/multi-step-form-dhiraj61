@@ -35,7 +35,8 @@ const Step = ({first,second,third,handleState}) => {
     setIsDateValid(dateRegex.test(value));
 };
 
-    const handleSubmit = () => {
+    const handleSubmit = (e) => {
+        e.preventDefault();
         console.log({
             firstName:firstName,
             lastName:lastName,
@@ -50,29 +51,29 @@ const Step = ({first,second,third,handleState}) => {
         <div id="container">
             {
                 first && (
-                    <div>
+                    <form id="paymentForm" onSubmit={handleSubmit}>
                         <h1>Customer Details</h1>
                         <label htmlFor="first_name">First Name:</label>
                         <input type="text" id="first_name" value={firstName} onChange={(e)=>setFirstName(e.target.value)}/>
                         <label htmlFor="last_name">Second Name:</label>
                         <input type="text" id="last_name" value={lastName} onChange={(e)=>setLastName(e.target.value)}/>
-                    </div>
+                    </form>
                 )
             }
             {
                 second && (
-                    <div>
+                    <form id="paymentForm" onSubmit={handleSubmit}>
                         <h1>Car Details</h1>
                         <label htmlFor="model">Brand:</label>
                         <input type="text" id="model" value={model} onChange={(e)=>setModel(e.target.value)}/>
                         <label htmlFor="car_price">Model:</label>
                         <input type="text" id="car_price" value={price} onChange={(e)=>setPrice(e.target.value)}/>
-                    </div>
+                    </form>
                 )
             }
             {
                 third && (
-                    <div>
+                    <form id="paymentForm" onSubmit={handleSubmit}>
                         <div>
                             <h1>Payment Details</h1>
                         <label htmlFor="card_info">Credit Card Number:</label>
@@ -84,13 +85,13 @@ const Step = ({first,second,third,handleState}) => {
                         <input type="text" id="expiry_date" value={expDate} onChange={checkDate}/>
                         <span style={{color:"red"}} className={isDateValid ? "hide" : "show"}>Expiration Date must<br></br>be in the format<br></br>MM/YY</span>
                         </div>
-                    </div>
+                    </form>
                 )
             }
             <div>
                 {!first && <button onClick={()=>handleState(`${second ? "second" : "third"}`,"prev")}>Previous</button>}
                 {!third && <button onClick={()=>handleState(`${first ? "first" : "second"}`,"next")}>Next</button>}
-                {third && <button onClick={()=>handleSubmit()}>Submit</button>}
+                {third && <button type="submit" form="paymentForm">Submit</button>}
             </div>
         </div>
     )
