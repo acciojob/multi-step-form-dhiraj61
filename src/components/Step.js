@@ -33,8 +33,8 @@ const Step = ({first,second,third,handleState}) => {
                         <h1>Customer Details</h1>
                         <label htmlFor="first_name">First Name:</label>
                         <input type="text" id="first_name" />
-                        <label htmlFor="second_name">Second Name:</label>
-                        <input type="text" id="second_name" />
+                        <label htmlFor="last_name">Second Name:</label>
+                        <input type="text" id="last_name" />
                     </div>
                 )
             }
@@ -42,8 +42,8 @@ const Step = ({first,second,third,handleState}) => {
                 second && (
                     <div>
                         <h1>Car Details</h1>
-                        <label htmlFor="mode">Brand:</label>
-                        <input type="text" id="mode" />
+                        <label htmlFor="model">Brand:</label>
+                        <input type="text" id="model" />
                         <label htmlFor="car_price">Model:</label>
                         <input type="text" id="car_price" />
                     </div>
